@@ -1,5 +1,6 @@
 import os
 from datetime import datetime
+from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
 import requests
@@ -23,6 +24,20 @@ item = questions[0]
 question = item["question"]["text"]
 category = item.get("category", "Trivia").replace("_", " ").title()
 
+info_markdown = (
+    f"# Question of the Day\n\n"
+    f"- **Category:** {category}\n"
+    f"- **Question source:** The Trivia API\n"
+    f"- **Quote source:** ZenQuotes\n"
+    f"- **Maintainer:** dc: @sudoamro gh: @sudo-amro\n"
+    f"- **Date:** {date_text}\n"
+)
+
+markdown_url = (
+    "https://kitware.github.io/markdown-viewer/?"
+    + urlencode({"md": info_markdown})
+)
+
 # fetch a random english quote (zenquotes, no api key)
 quote_response = requests.get("https://zenquotes.io/api/random", timeout=20)
 quote_response.raise_for_status()
@@ -44,6 +59,7 @@ payload = {
     "embeds": [
         {
             "title": "Question of the Day",
+            "url": markdown_url,
             "color": 0x5865F2,
             "fields": [
                 {
