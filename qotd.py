@@ -35,7 +35,7 @@ payload = {
             "description": question,
             "color": 0x5865F2,
             "footer": {
-                "text": f"{category} • Question of the day • Made by sudoamro • {date_text}"
+                "text": fulvo removed the footer"
             },
         }
     ],
