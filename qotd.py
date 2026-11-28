@@ -35,7 +35,7 @@ payload = {
             "description": question,
             "color": 0x5865F2,
             "footer": {
-                "text": fulvo removed the footer"
+                "text": "fulvo removed the footer"
             },
         }
     ],
